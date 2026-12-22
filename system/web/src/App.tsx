@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from './api'
+import { api, DEMO } from './api'
 import { Clock } from './hud'
 import Jobs from './pages/Jobs'
 import JobDetail from './pages/JobDetail'
@@ -39,7 +39,8 @@ function useSystem() {
 export default function App() {
   const [section, id] = useRoute()
   const sys = useSystem()
-  const status = !sys.online ? 'Server offline'
+  const status = DEMO ? 'Demo · saved results'
+    : !sys.online ? 'Server offline'
     : sys.active ? `Processing ${sys.active}${sys.queued ? ` · ${sys.queued} queued` : ''}`
     : 'Pipeline online'
   return (

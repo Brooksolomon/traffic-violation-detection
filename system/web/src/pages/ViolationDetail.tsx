@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from 'react'
-import { api, fmtTime, type Violation } from '../api'
+import { api, DEMO, fmtTime, type Violation } from '../api'
 import { Meter, Panel, Player } from '../hud'
 import { StatusBadge, VIOLATION_LABEL } from '../ui'
 
@@ -89,7 +89,8 @@ export default function ViolationDetail({ id }: { id: string }) {
         </div>
         <div className="rail-section">
           <h2 className="rail-h">Decision</h2>
-          {locked ? <p className="muted">Exported. This record is locked.</p> : (
+          {DEMO ? <p className="muted">In the full system a reviewer confirms or rejects this here. The demo is read-only.</p>
+            : locked ? <p className="muted">Exported. This record is locked.</p> : (
             <>
               <label className="field"><span>Your name</span>
                 <input value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="Name or badge number" />

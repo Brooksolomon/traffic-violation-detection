@@ -102,13 +102,28 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
   return r.json() as Promise<T>
 }
 
-export const api = {
+// Demo build (VITE_DEMO=1, see tools/build_demo.py): no server, saved results are read from static files.
+export const DEMO = import.meta.env.VITE_DEMO === '1'
+
+const saved = new Map<string, Promise<unknown>>()
+function load<T>(path: string): Promise<T> {
+  let p = saved.get(path)
+  if (!p) {
+    p = req<T>(path)
+    p.catch(() => saved.delete(path))  // allow a retry after a network error
+    saved.set(path, p)
+  }
+  return p as Promise<T>
+}
+
+const readOnly = () => Promise.reject(new Error('This demo is read-only.'))
+
+const serverApi = {
   jobs: () => req<Job[]>('/api/v1/jobs'),
   job: (id: string) => req<Job>(`/api/v1/jobs/${id}`),
   cancel: (id: string) => req(`/api/v1/jobs/${id}/cancel`, { method: 'POST' }),
   calibrations: () => req<string[]>('/api/v1/calibrations'),
   jobFile: (id: string, name: string) => `/api/v1/jobs/${id}/files/${name}`,
-  jobSource: (id: string) => `/api/v1/jobs/${id}/source`,
 
   // upload with progress (fetch has no upload progress)
   createJob(form: FormData, onProgress: (f: number) => void): Promise<Job> {
@@ -138,6 +153,27 @@ export const api = {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     }),
 }
+
+const demoApi: typeof serverApi = {
+  jobs: () => load<Job[]>('/demo/jobs.json'),
+  job: (id: string) => load<Job>(`/demo/jobs/${id}/job.json`),
+  cancel: () => readOnly(),
+  calibrations: () => Promise.resolve<string[]>([]),
+  jobFile: (id: string, name: string) => `/demo/jobs/${id}/${name}`,
+  createJob: () => readOnly(),
+  violations: async (q: Record<string, string> = {}) =>
+    (await load<Violation[]>('/demo/violations.json'))
+      .filter((v) => (!q.state || v.state === q.state) && (!q.type || v.type === q.type)),
+  violation: async (id: string) => {
+    const v = (await load<Violation[]>('/demo/violations.json')).find((x) => x.id === id)
+    if (!v) throw new Error('violation not found')
+    return v
+  },
+  asset: (id: string, file: string) => `/demo/evidence/${id}/${file}`,
+  review: () => readOnly(),
+}
+
+export const api = DEMO ? demoApi : serverApi
 
 export const fmtTime = (s: number) => {
   const m = Math.floor(s / 60)

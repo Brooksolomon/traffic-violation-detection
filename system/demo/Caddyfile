@@ -1,0 +1,28 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:3000} {
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+
+	# Open, so the platform's health check gets a 200
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	handle {
+		basic_auth {
+			{$DEMO_USER} {$DEMO_HASH}
+		}
+		# private: a shared cache (Cloudflare) must not serve footage without the password
+		header Cache-Control "private, max-age=3600"
+		root * /srv
+		encode gzip
+		file_server
+	}
+}

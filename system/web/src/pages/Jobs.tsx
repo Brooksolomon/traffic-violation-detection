@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { api, fmtAgo, type Job, type Mode } from '../api'
+import { api, DEMO, fmtAgo, type Job, type Mode } from '../api'
 import { Panel } from '../hud'
 import { StatusBadge, ProgressBar } from '../ui'
 
@@ -27,7 +27,9 @@ export default function Jobs() {
             <h1>Jobs</h1>
           </div>
         </div>
-        <NewJob onCreated={(j) => { window.location.hash = `#/jobs/${j.id}` }} />
+        {DEMO
+          ? <p className="notice">Read-only demo. These videos were processed earlier; open one to see its results.</p>
+          : <NewJob onCreated={(j) => { window.location.hash = `#/jobs/${j.id}` }} />}
         {err && <p className="error">Can’t reach the server: {err}</p>}
         {!jobs && !err && <p className="muted">Loading…</p>}
         {jobs && jobs.length === 0 && <p className="muted">No jobs yet. Upload a video above to start.</p>}
