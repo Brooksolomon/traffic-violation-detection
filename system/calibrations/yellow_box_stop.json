@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "frame_size": [
+  1280,
+  720
+ ],
+ "notes": "UK council enforcement CCTV of a yellow box marking (YouTube ix3dZqPE4YI, 'Yellow Box Penalty', uploaded 2020-09-10; clip data/raw/yellow_box/yellow_box_stop.mp4, 1280x720, fixed camera, daytime). Illegal-stop rule only. YELLOW_BOX polygon traced from the painted box by Claude on frames at 1.9 s and 8 s; a second box at the top right of the frame is not covered. dwell_s=3: UK law has no minimum time for a box contravention, 3 s is our threshold to separate a stop from slow traffic. Vehicle position = bottom-centre of its box, so a car counts as inside when its rear end is inside. No signal, no stop line, no reference points (speed disabled).",
+ "stop_lines": [],
+ "lanes": [],
+ "entry_zones": [],
+ "exit_zones": [],
+ "restricted": [
+  {
+   "id": "YELLOW_BOX",
+   "label": "NO STOPPING (YELLOW BOX)",
+   "polygon": [
+    [
+     428,
+     108
+    ],
+    [
+     645,
+     105
+    ],
+    [
+     848,
+     460
+    ],
+    [
+     465,
+     470
+    ]
+   ],
+   "dwell_s": 3.0
+  }
+ ],
+ "signal_roi": null,
+ "speed_zone": null,
+ "reference_points": []
+}

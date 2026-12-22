@@ -1,0 +1,4 @@
+{"version": 1, "frame_size": [1920, 1080], "notes": "probe: signal ROI only, no geometry yet",
+ "stop_lines": [], "lanes": [], "entry_zones": [], "exit_zones": [], "restricted": [],
+ "signal_roi": {"polygon": [[486,453],[516,453],[516,522],[486,522]], "governs": []},
+ "speed_zone": null, "reference_points": []}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "frame_size": [
+  600,
+  360
+ ],
+ "notes": "One-way road beside a flyover, India (camera timestamp 2020). Clip data/raw/india_wrongway/224_xUMf_IQ.mp4, from YouTube video 224_xUMf_IQ (channel 'Vignesh K', 'Wrong Way Vehicle Detection by Vehicle Detection & Tracking', 600x360, no licence stated: research use only, do not redistribute). The clip already carries another project's output: green ID labels on every vehicle and red boxes on the vehicles it called wrong-way. Legal direction is away from the camera (up the image), taken from the dominant flow of 40+ tracked vehicles. Two lanes because of perspective: LEFT (left lane plus the dirt shoulder, legal direction parallel to the left road edge) and MAIN. Riders travel against the flow along the left side. Wrong-way rule only. Drawn from frames by Claude; verify with --annotated.",
+ "lanes": [
+  {
+   "id": "LEFT",
+   "polygon": [
+    [
+     150,
+     120
+    ],
+    [
+     215,
+     40
+    ],
+    [
+     255,
+     40
+    ],
+    [
+     250,
+     359
+    ],
+    [
+     0,
+     359
+    ],
+    [
+     0,
+     230
+    ]
+   ],
+   "direction": [
+    0.34,
+    -0.94
+   ],
+   "one_way": true,
+   "permitted": []
+  },
+  {
+   "id": "MAIN",
+   "polygon": [
+    [
+     255,
+     40
+    ],
+    [
+     300,
+     40
+    ],
+    [
+     560,
+     359
+    ],
+    [
+     250,
+     359
+    ]
+   ],
+   "direction": [
+    -0.05,
+    -1
+   ],
+   "one_way": true,
+   "permitted": []
+  }
+ ],
+ "stop_lines": [],
+ "entry_zones": [],
+ "exit_zones": [],
+ "restricted": []
+}

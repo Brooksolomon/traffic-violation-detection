@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph OPS["Operator"]
+    direction TB
+    Op(["Operator"]) --- UC01["UC-01 Register camera"]
+    Op --- UC02["UC-02 Calibrate view"]
+    Op --- UC03["UC-03 Start job"]
+    Op --- UC04["UC-04 Monitor job"]
+    Op --- UC13["UC-13 Evaluate system"]
+  end
+  subgraph ADM["Administrator"]
+    direction TB
+    Ad(["Administrator"]) --- UC09["UC-09 Manage users"]
+    Ad --- UC10["UC-10 Audit log"]
+    Ad --- UC11["UC-11 Configure retention"]
+    Ad --- UC14["UC-14 Revert or reopen"]
+  end
+  Src(["Camera / video source"]) --- UC03
+  OPS ~~~ ADM

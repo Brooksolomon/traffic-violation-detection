@@ -1,0 +1,13 @@
+flowchart LR
+  SPA["<b>Presentation</b><br/>React SPA<br/>cameras, calibration, jobs,<br/>review, export, admin"]
+  API["<b>Application layer</b><br/>FastAPI<br/>auth and RBAC, cameras and<br/>calibration, jobs, review,<br/>export, statistics, audit,<br/>retention"]
+  WRK["<b>Analysis workers</b><br/>Python, GPU<br/>ingest, detect, track,<br/>violation logic, plate<br/>recognition, evidence"]
+  DB[("PostgreSQL<br/>metadata, audit")]
+  FS[("Encrypted file store<br/>clips, stills, models")]
+  MOCK["Mock AEMS"]
+  SPA -- "HTTPS / REST" --> API
+  API -- "SQL" --> DB
+  API -- "signed asset URLs" --> FS
+  API -- "JSON batch" --> MOCK
+  WRK -- "claim jobs, write<br/>candidates" --> DB
+  WRK -- "clips, stills, crops" --> FS

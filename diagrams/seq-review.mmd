@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor Rv as Reviewer
+  participant UI as Dashboard
+  participant RS as ReviewSvc
+  participant DB as PostgreSQL
+  participant ES as ExportSvc
+  participant AE as AEMS (mock)
+  Rv->>UI: open queue
+  UI->>RS: GET /violations?state=PENDING_REVIEW
+  RS->>DB: select
+  RS-->>UI: list
+  Rv->>UI: open item
+  UI->>RS: GET /violations/{id}
+  RS-->>UI: evidence, plate, history
+  Rv->>UI: confirm
+  UI->>RS: POST /violations/{id}/review (If-Match)
+  RS->>DB: insert Review, update state, audit
+  Rv->>UI: export
+  UI->>ES: POST /exports
+  ES->>DB: check every record is CONFIRMED
+  ES->>ES: validate JSON schema locally
+  ES->>AE: POST batch
+  AE-->>ES: per-record acknowledgement
+  ES->>DB: mark Exported, audit
+  ES-->>UI: status

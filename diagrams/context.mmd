@@ -1,0 +1,8 @@
+flowchart LR
+  CAM["Fixed CCTV<br/>recorded files or RTSP stream"] --> SYS
+  subgraph SYS["THE SYSTEM (on-premises)"]
+    direction TB
+    P1["Detect and track"] --> P2["Violation logic"] --> P3["Plate recognition"] --> P4["Evidence package"]
+  end
+  USR["Operator / Reviewer<br/>(web dashboard)"] <--> SYS
+  SYS -- "confirmed violations<br/>(JSON export)" --> AEMS["AATMA AEMS<br/>(mock endpoint in this project)"]

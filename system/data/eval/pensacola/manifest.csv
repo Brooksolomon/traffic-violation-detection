@@ -1,0 +1,10 @@
+video,calibration,camera,signal_csv,max_seconds
+data/raw/pensacola/v01.mp4,calibrations/pensacola_hospital.json,pensacola_hospital,,6.8
+data/raw/pensacola/v02.mp4,calibrations/pensacola_span_wire.json,pensacola_span_wire,data/raw/pensacola/signal_red_whole_clip.csv,
+data/raw/pensacola/v03.mp4,calibrations/pensacola_airport_blvd.json,pensacola_airport_blvd,data/raw/pensacola/signal_red_whole_clip.csv,
+data/raw/pensacola/v04.mp4,calibrations/pensacola_9th_ave.json,pensacola_9th_ave,data/raw/pensacola/signal_red_whole_clip.csv,
+data/raw/pensacola/v06.mp4,calibrations/pensacola_9th_ave.json,pensacola_9th_ave,,
+data/raw/pensacola/v07.mp4,calibrations/pensacola_abc.json,pensacola_abc,,
+data/raw/pensacola/v08.mp4,calibrations/pensacola_9th_ave.json,pensacola_9th_ave,data/raw/pensacola/signal_red_whole_clip.csv,
+data/raw/pensacola/v09.mp4,calibrations/pensacola_9th_ave.json,pensacola_9th_ave,,
+data/raw/pensacola/v10.mp4,calibrations/pensacola_abc.json,pensacola_abc,,

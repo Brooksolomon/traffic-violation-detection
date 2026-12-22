@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph OPS["Operator"]
+    direction TB
+    Op(["Operator"]) --- UC01["UC-01 Register camera"]
+    Op --- UC02["UC-02 Calibrate view"]
+    Op --- UC03["UC-03 Start job"]
+    Op --- UC04["UC-04 Monitor job"]
+    Op --- UC13["UC-13 Evaluate"]
+  end
+  subgraph REV["Reviewer"]
+    direction TB
+    Rv(["Reviewer"]) --- UC05["UC-05 Review candidate"]
+    Rv --- UC07["UC-07 Export confirmed"]
+    UC05 -. include .-> UC06["UC-06 Correct plate"]
+    UC07 --- AE(["AEMS mock"])
+  end
+  subgraph ADM["Administrator"]
+    direction TB
+    Ad(["Administrator"]) --- UC09["UC-09 Manage users"]
+    Ad --- UC10["UC-10 Audit log"]
+    Ad --- UC11["UC-11 Configure retention"]
+  end
+  subgraph OTH["Analyst and Timer"]
+    direction TB
+    An(["Analyst"]) --- UC08["UC-08 View statistics"]
+    Tm(["Timer"]) --- UC12["UC-12 Purge expired data"]
+  end
+  OPS ~~~ REV
+  ADM ~~~ OTH

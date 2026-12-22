@@ -1,0 +1,7 @@
+{"version": 1, "frame_size": [854, 480],
+ "notes": "City of Pensacola FL red-light enforcement camera, Airport Blvd (Five Guys) intersection, clip data/raw/pensacola/v03. Lanes run lower-left to upper-right. SL1 runs from the second lane from the left to the right kerb (first drawn from x=410, which left the centre lane uncovered and missed the runner in v03; extended to x=300 on 2026-12-20). The leftmost lane's stop bar is hidden by queued vehicles and is NOT covered. Signal ROI = third head on the far mast arm. Clip starts during red: run with --signal-csv data/raw/pensacola/signal_red_whole_clip.csv. Source: archive.org copefl-City_of_Pensacola_Red_Light_Camera_Violations, 854x480. Red-light only. No reference points: speed disabled. Geometry drawn from frames by Claude; verify visually with --preview.",
+ "stop_lines": [{"id": "SL1", "pts": [[300, 203], [770, 242]], "travel_dir": [0.9, -0.43], "lanes": [], "exempt_movements": []}],
+ "lanes": [], "entry_zones": [], "exit_zones": [], "restricted": [],
+ "signal_roi": {"polygon": [[735, 86], [755, 86], [755, 93], [735, 93]], "governs": ["SL1"],
+   "hues": {"RED": [[0, 12], [160, 179]], "AMBER": [[13, 35]], "GREEN": [[40, 100]]}, "min_sat": 80},
+ "speed_zone": null, "reference_points": []}

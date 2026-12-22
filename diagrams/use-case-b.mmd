@@ -1,0 +1,15 @@
+flowchart LR
+  subgraph REV["Reviewer"]
+    direction TB
+    Rv(["Reviewer"]) --- UC05["UC-05 Review candidate"]
+    Rv --- UC07["UC-07 Export confirmed"]
+    Rv --- UC14["UC-14 Reopen undetermined"]
+    UC06["UC-06 Correct plate"] -. extend .-> UC05
+    UC07 --- AE(["AEMS mock"])
+  end
+  subgraph OTH["Analyst and Timer"]
+    direction TB
+    An(["Analyst"]) --- UC08["UC-08 View statistics"]
+    Tm(["Timer"]) --- UC12["UC-12 Purge expired data"]
+  end
+  REV ~~~ OTH

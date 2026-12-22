@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*
+data/evidence/*
+data/models/*
+data/synth_plates/
+!data/**/.gitkeep
+*.pt
+*.onnx
+*.mp4
+data/smoke/
+data/jobs/
+web/node_modules/
+web/dist/

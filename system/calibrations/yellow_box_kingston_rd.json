@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "frame_size": [
+  1280,
+  720
+ ],
+ "notes": "UK council enforcement CCTV, yellow box on Kingston Road / Elm Road (YouTube cQtTlx-ZzcE, uploaded 2026-11-28; clip data/raw/yellow_box/yellow_box_kingston_rd.mp4, 1280x720, fixed camera, daytime). Illegal-stop rule only. YELLOW_BOX polygon traced from the painted box by Claude on the frame at 9 s; the second box at the top of the frame is cut off by the frame edge and is not covered. dwell_s=3 is our threshold, not a legal figure. No signal, stop line or reference points.",
+ "stop_lines": [],
+ "lanes": [],
+ "entry_zones": [],
+ "exit_zones": [],
+ "restricted": [
+  {
+   "id": "YELLOW_BOX",
+   "label": "NO STOPPING (YELLOW BOX)",
+   "polygon": [
+    [
+     515,
+     98
+    ],
+    [
+     650,
+     97
+    ],
+    [
+     850,
+     450
+    ],
+    [
+     615,
+     455
+    ]
+   ],
+   "dwell_s": 3.0
+  }
+ ],
+ "signal_roi": null,
+ "speed_zone": null,
+ "reference_points": []
+}

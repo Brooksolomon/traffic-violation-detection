@@ -1,0 +1,38 @@
+classDiagram
+  direction LR
+  class Worker{+claim_job() +loop()}
+  class PipelineRunner{+run(job) +checkpoint() +resume()}
+  class VideoReader{+read() +fps()}
+  class Detector{+detect(frame)}
+  class Tracker{+update(dets, idx, t)}
+  class ViolationDetector{+update(tracks, ctx) +finalize()}
+  class Deduplicator{+add() +flush()}
+  class PlatePipeline{+read(track, frames)}
+  class EvidenceBuilder{+build(candidate, plate, buffer)}
+  class CalibrationModel{+to_world() +in_zone() +crosses() +validate()}
+  class SignalClassifier{+update(frame)}
+  <<abstract>> VideoReader
+  <<abstract>> Detector
+  <<abstract>> Tracker
+  <<abstract>> ViolationDetector
+  Worker --> PipelineRunner
+  PipelineRunner --> VideoReader
+  PipelineRunner --> Detector
+  PipelineRunner --> Tracker
+  PipelineRunner --> ViolationDetector
+  PipelineRunner --> Deduplicator
+  PipelineRunner --> PlatePipeline
+  PipelineRunner --> EvidenceBuilder
+  VideoReader <|-- FileReader
+  VideoReader <|-- RtspReader
+  Detector <|-- RfDetrDetector
+  Detector <|-- RtmDetDetector
+  Tracker <|-- ByteTracker
+  Tracker <|-- BotSortTracker
+  ViolationDetector <|-- RedLightDetector
+  ViolationDetector <|-- TurnDetector
+  ViolationDetector <|-- SpeedScreener
+  ViolationDetector <|-- DwellDetector
+  ViolationDetector --> CalibrationModel
+  RedLightDetector --> SignalClassifier
+  SignalClassifier --> CalibrationModel

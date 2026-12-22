@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor Op as Operator
+  participant API as API / JobSvc
+  participant DB as PostgreSQL
+  participant Wk as Worker
+  participant Run as Runner / stages
+  participant FS as File store
+  Op->>API: POST /jobs
+  API->>DB: check calibration exists, insert job (Queued)
+  Wk->>DB: claim job (SKIP LOCKED)
+  Wk->>Run: run(job)
+  Run->>Run: read, detect, track, violations, plate
+  Run->>FS: write clip, stills, crops
+  Run->>DB: insert Violation, PlateRead, EvidenceAsset
+  Run->>DB: checkpoint, state Completed
+  Op->>API: GET /jobs/{id}
+  API->>DB: read status
+  API-->>Op: progress, state

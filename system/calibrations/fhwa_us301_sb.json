@@ -1,0 +1,7 @@
+{"version": 1, "frame_size": [1280, 480],
+ "notes": "FHWA signal change & clearance study, Florida US301 SB (data.transportation.gov p4af-txqh). Side-by-side 2-camera clip; only the RIGHT view (x>=640) is calibrated. Stop line placed just ahead of where the queue stops at t=20 s (estimated from frames, no marking visible in rain). Signal ROI covers the 3 far-side heads; hues tuned on clip_1 (dull/rainy). Drawn by Claude from frames; verify with --preview.",
+ "stop_lines": [{"id": "SL1", "pts": [[860, 148], [1240, 140]], "travel_dir": [0.882, -0.471], "lanes": [], "exempt_movements": []}],
+ "lanes": [], "entry_zones": [], "exit_zones": [], "restricted": [],
+ "signal_roi": {"polygon": [[1135, 88], [1222, 88], [1222, 106], [1135, 106]], "governs": ["SL1"],
+   "hues": {"RED": [[0, 19], [160, 179]], "AMBER": [[20, 38]], "GREEN": [[60, 100]]}, "min_sat": 60},
+ "speed_zone": null, "reference_points": []}

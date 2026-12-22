@@ -1,0 +1,36 @@
+# Dependencies and environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Build output
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Datasets, footage, model weights and run output (large, some licence-restricted)
+system/data/
+*.pt
+*.onnx
+
+# Local only
+.DS_Store
+.impeccable/
+backups/
+*.log
+
+# Not published: reports, their generators, and images of real vehicles
+/docs/
+/final/
+/scripts/
+/memory/
+/package.json
+/package-lock.json
+/diagrams/png/report_*.png

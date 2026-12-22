@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "frame_size": [
+  854,
+  480
+ ],
+ "notes": "City of Pensacola FL red-light enforcement camera, 9th Ave approach (clips data/raw/pensacola/v04, v06, v08, v09). Source: archive.org copefl-City_of_Pensacola_Red_Light_Camera_Violations, 854x480. Red-light only. Approach lanes run from lower-right to upper-left (vanishing point approx (-60,236)); the painted stop bar is slightly bowed, so it is drawn as two segments SL1/SL2. Signal ROI = lens face of the middle mast-arm head (inside its yellow backplate border, which would otherwise read as AMBER). Clips start during red, so the ROI classifier cannot know the red start; run with --signal-csv (see data/raw/pensacola/signal_*.csv). No reference points: speed disabled. Geometry drawn from frames by Claude; verify visually with --preview. 2026-12-20: SL2 shortened from x=854 to x=665 so it no longer covers the channelised right-turn lane at the right edge (right turn on red is permitted in Florida after a stop; a silver SUV turning right in v04 was being flagged). Through-lane runners cross at x 338-574.",
+ "stop_lines": [
+  {
+   "id": "SL1",
+   "pts": [
+    [
+     63,
+     330
+    ],
+    [
+     430,
+     319
+    ]
+   ],
+   "travel_dir": [
+    -0.976,
+    -0.216
+   ],
+   "lanes": [],
+   "exempt_movements": []
+  },
+  {
+   "id": "SL2",
+   "pts": [
+    [
+     430,
+     319
+    ],
+    [
+     665,
+     321
+    ]
+   ],
+   "travel_dir": [
+    -0.976,
+    -0.216
+   ],
+   "lanes": [],
+   "exempt_movements": []
+  }
+ ],
+ "lanes": [],
+ "entry_zones": [],
+ "exit_zones": [],
+ "restricted": [],
+ "signal_roi": {
+  "polygon": [
+   [
+    215,
+    116
+   ],
+   [
+    243,
+    116
+   ],
+   [
+    243,
+    126
+   ],
+   [
+    215,
+    126
+   ]
+  ],
+  "governs": [
+   "SL1",
+   "SL2"
+  ],
+  "hues": {
+   "RED": [
+    [
+     0,
+     12
+    ],
+    [
+     160,
+     179
+    ]
+   ],
+   "AMBER": [
+    [
+     13,
+     35
+    ]
+   ],
+   "GREEN": [
+    [
+     40,
+     100
+    ]
+   ]
+  },
+  "min_sat": 80
+ },
+ "speed_zone": null,
+ "reference_points": []
+}

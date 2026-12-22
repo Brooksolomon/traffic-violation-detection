@@ -1,0 +1,11 @@
+flowchart LR
+  B["Browser<br/>Reviewer / Operator"] -- TLS --> W
+  subgraph H["Host: Linux + GPU, docker compose"]
+    W["web<br/>nginx + React"] --> A["api<br/>FastAPI"]
+    A --> P[("postgres")]
+    K["worker (GPU)<br/>pipeline runner"] --> P
+    A --> F[("/data encrypted volume<br/>evidence, models")]
+    K --> F
+    A --> M["mock-aems"]
+  end
+  C["Camera RTSP<br/>(live demo only)"] -.-> K

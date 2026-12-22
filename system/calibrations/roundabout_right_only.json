@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "frame_size": [
+  1920,
+  1080
+ ],
+ "notes": "Roundabout seen from a fixed roof camera, colour, daytime, 1080p. Clip data/raw/roundabout/roundabout_wrongway.mp4 = YouTube video -McnpD6e7lA (channel 'LPE360', the camera's owner, 'Car goes the wrong way around roundabout', uploaded 2021-09-07, no licence stated: research use only, do not redistribute). The near-side lane in the foreground is a right-turn-only lane (pavement marking; identified by the team on 2026-12-20). Traffic in it moves left to right and must turn right; the black SUV instead continues over the crossing and merges into the roundabout. Modelled with the illegal-turn rule: entry zone RIGHT_ONLY_IN, permitted exit RIGHT_TURN, any other exit (ROUNDABOUT) is a violation. The RIGHT_TURN zone is an estimate of where a right turn leads; no vehicle makes that turn in the 27 s clip, so it is untested. An earlier version of this calibration (roundabout_slip_lane, same day) wrongly treated the lane as one-way right-to-left. Drawn from frames by Claude; verify with --annotated.",
+ "lanes": [
+  {
+   "id": "RIGHT_ONLY",
+   "label": "RIGHT-TURN-ONLY LANE",
+   "polygon": [
+    [
+     0,
+     760
+    ],
+    [
+     600,
+     740
+    ],
+    [
+     1000,
+     760
+    ],
+    [
+     1130,
+     770
+    ],
+    [
+     1130,
+     900
+    ],
+    [
+     700,
+     960
+    ],
+    [
+     0,
+     990
+    ]
+   ],
+   "direction": [
+    1,
+    -0.05
+   ],
+   "one_way": false,
+   "permitted": [
+    [
+     "RIGHT_ONLY_IN",
+     "RIGHT_TURN"
+    ]
+   ]
+  }
+ ],
+ "entry_zones": [
+  {
+   "id": "RIGHT_ONLY_IN",
+   "polygon": [
+    [
+     0,
+     780
+    ],
+    [
+     500,
+     770
+    ],
+    [
+     500,
+     960
+    ],
+    [
+     0,
+     990
+    ]
+   ]
+  }
+ ],
+ "exit_zones": [
+  {
+   "id": "ROUNDABOUT",
+   "label": "INTO ROUNDABOUT",
+   "polygon": [
+    [
+     1140,
+     640
+    ],
+    [
+     1500,
+     620
+    ],
+    [
+     1500,
+     790
+    ],
+    [
+     1140,
+     790
+    ]
+   ]
+  },
+  {
+   "id": "RIGHT_TURN",
+   "label": "RIGHT TURN",
+   "polygon": [
+    [
+     1150,
+     830
+    ],
+    [
+     1920,
+     830
+    ],
+    [
+     1920,
+     1080
+    ],
+    [
+     1150,
+     1080
+    ]
+   ]
+  }
+ ],
+ "stop_lines": [],
+ "restricted": []
+}

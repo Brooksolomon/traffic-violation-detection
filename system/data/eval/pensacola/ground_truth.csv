@@ -1,0 +1,11 @@
+video,type,t_s,x,y,label,note
+data/raw/pensacola/v01.mp4,RED_LIGHT,2.3,545,208,violation,black SUV continues after amber->red while the sedan beside it stops
+data/raw/pensacola/v02.mp4,RED_LIGHT,3.1,600,242,violation,white sedan enters from bottom-left and drives through on red
+data/raw/pensacola/v03.mp4,RED_LIGHT,2.4,470,215,violation,black SUV passes the stopped queue in the centre lane (hidden behind a stopped 4x4 at the line)
+data/raw/pensacola/v04.mp4,RED_LIGHT,2.6,572,320,violation,pink bus
+data/raw/pensacola/v04.mp4,RED_LIGHT,2.7,745,320,ignore,silver SUV beside the bus; frame-by-frame check 2026-12-20: it is in the right-turn lane, rolls over the line without stopping, then brakes past the crosswalk and turns right. Right turn on red, not a straight-through runner; kept as ignore (ambiguous)
+data/raw/pensacola/v06.mp4,RED_LIGHT,3.3,338,322,violation,dark SUV 1.5 s after the observed amber->red change
+data/raw/pensacola/v07.mp4,RED_LIGHT,2.8,510,253,violation,grey SUV goes through while the two vehicles beside it stop
+data/raw/pensacola/v08.mp4,RED_LIGHT,3.0,574,320,violation,white 4x4 crosses with cross traffic already moving
+data/raw/pensacola/v10.mp4,RED_LIGHT,3.0,367,246,violation,dark SUV
+data/raw/pensacola/v10.mp4,RED_LIGHT,4.1,522,255,ignore,unmarked police car with blue lights following the runner (exempt vehicle)

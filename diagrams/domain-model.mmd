@@ -1,0 +1,11 @@
+classDiagram
+  Camera "1" --> "*" Calibration
+  Calibration "1" --> "*" ProcessingJob
+  ProcessingJob "1" --> "*" Violation
+  Violation "1" --> "*" EvidenceAsset
+  Violation "1" --> "*" PlateRead
+  Violation "1" --> "*" Review
+  User "1" --> "*" Review
+  Export "*" -- "*" Violation
+  class Violation{+type +track_id +state +measurement +confidence}
+  class Calibration{+version +geometry +homography +reproj_error}

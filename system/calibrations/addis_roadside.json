@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "frame_size": [
+  1920,
+  1080
+ ],
+ "notes": "Addis Ababa roadside, own footage recorded by the team (file 20261201_115442.mp4, 1080p 60 fps, phone/camera at pavement level, flat colour profile). Working copy data/raw/addis/addis_roadside_20261201.mp4 = original from 24 s to the end at 30 fps; the first 24 s are dropped because the camera was still being positioned. Divided road seen from the side. Only the NEAR carriageway (between the camera's pavement and the median) is drawn as a one-way lane, flowing left to right towards the camera (right-hand traffic, and the vehicles seen in the clip). The lane polygon starts at x=500 so that distant vehicles, whose boxes are a few pixels, are left out. The strip behind the median holds parked and slow vehicles and its direction was not confirmed, so it is not drawn. A first version of this file (same day) also drew that strip as a one-way lane and its polygon overlapped distant near-side traffic: it produced 14 wrong-way flags, all false, and was withdrawn. No stop line, signal or no-stopping zone is in view, so only the wrong-way rule applies. No measured distances: speed rule not usable. Camera is not rigidly mounted. Lane polygons drawn from frames by Claude on 2026-12-21; verify with --annotated.",
+ "lanes": [
+  {
+   "id": "NEAR",
+   "label": "NEAR SIDE (one-way)",
+   "polygon": [
+    [
+     500,
+     640
+    ],
+    [
+     1920,
+     760
+    ],
+    [
+     1920,
+     1060
+    ],
+    [
+     700,
+     860
+    ]
+   ],
+   "direction": [
+    1,
+    0.15
+   ],
+   "one_way": true,
+   "permitted": []
+  }
+ ],
+ "stop_lines": [],
+ "entry_zones": [],
+ "exit_zones": [],
+ "restricted": []
+}

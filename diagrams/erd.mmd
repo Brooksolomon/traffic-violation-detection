@@ -1,0 +1,10 @@
+erDiagram
+  USERS ||--o{ REVIEWS : makes
+  CAMERAS ||--o{ CALIBRATIONS : has
+  CALIBRATIONS ||--o{ PROCESSING_JOBS : used_by
+  PROCESSING_JOBS ||--o{ VIOLATIONS : produces
+  VIOLATIONS ||--o{ EVIDENCE_ASSETS : has
+  VIOLATIONS ||--o{ PLATE_READS : has
+  VIOLATIONS ||--o{ REVIEWS : receives
+  EXPORTS ||--o{ EXPORT_ITEMS : contains
+  VIOLATIONS ||--o{ EXPORT_ITEMS : exported_in

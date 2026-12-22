@@ -1,0 +1,7 @@
+{"version": 1, "frame_size": [854, 480],
+ "notes": "City of Pensacola FL red-light enforcement camera, hospital (Ascension Sacred Heart) intersection, clip data/raw/pensacola/v01. Lanes run lower-left to upper-right. SL1 follows the painted transverse line. Signal ROI = third head on the far mast arm, drawn tight to the housing because the blue sky behind it is bright and saturated. The clip file repeats its first second at 6.9 s (edit in the source video): run with --max-seconds 6.8. Source: archive.org copefl-City_of_Pensacola_Red_Light_Camera_Violations, 854x480. Red-light only. No reference points: speed disabled. Geometry drawn from frames by Claude; verify visually with --preview.",
+ "stop_lines": [{"id": "SL1", "pts": [[125, 202], [854, 209]], "travel_dir": [0.94, -0.34], "lanes": [], "exempt_movements": []}],
+ "lanes": [], "entry_zones": [], "exit_zones": [], "restricted": [],
+ "signal_roi": {"polygon": [[722, 49], [743, 49], [743, 55], [722, 55]], "governs": ["SL1"],
+   "hues": {"RED": [[0, 12], [160, 179]], "AMBER": [[13, 35]], "GREEN": [[40, 100]]}, "min_sat": 80},
+ "speed_zone": null, "reference_points": []}

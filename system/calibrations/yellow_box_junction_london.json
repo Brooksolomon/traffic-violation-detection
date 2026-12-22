@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "frame_size": [
+  1280,
+  720
+ ],
+ "notes": "UK council enforcement CCTV of a yellow box junction, London (YouTube w-gbgyB1IVI, uploaded 2017-04-04; clip data/raw/yellow_box/yellow_box_junction_london.mp4, 1280x720, fixed camera, wet daytime). Illegal-stop rule only. YELLOW_BOX polygon traced from the painted box by Claude on the frame at 15 s; the box runs off the right edge of the frame, so the frame edge is used there. dwell_s=3 is our threshold, not a legal figure. No signal, stop line or reference points.",
+ "stop_lines": [],
+ "lanes": [],
+ "entry_zones": [],
+ "exit_zones": [],
+ "restricted": [
+  {
+   "id": "YELLOW_BOX",
+   "label": "NO STOPPING (YELLOW BOX)",
+   "polygon": [
+    [
+     362,
+     105
+    ],
+    [
+     1000,
+     100
+    ],
+    [
+     1280,
+     260
+    ],
+    [
+     1280,
+     555
+    ],
+    [
+     475,
+     705
+    ]
+   ],
+   "dwell_s": 3.0
+  }
+ ],
+ "signal_roi": null,
+ "speed_zone": null,
+ "reference_points": []
+}

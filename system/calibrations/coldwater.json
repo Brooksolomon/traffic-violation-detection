@@ -1,0 +1,15 @@
+{"version": 1, "frame_size": [1920, 1080],
+ "notes": "Coldwater MI '4 Corners' city cam (youtube 1H0iTzv2jiQ), night view as of 2026-11-03. Red-light only: near approach (bottom-right, travelling up-left), 3 lanes. Signal ROI = far-side vehicle head on left pole (lamps face camera). Head at ~1320,465 is a PEDESTRIAN signal, not usable. Right lane (CW_R) excluded from SL1: right-on-red is legal in Michigan after a stop. Night hues tuned on the 2026-11-03 clip (LED red reads hue~10, sat~90). No reference points: speed disabled. Geometry drawn from frames by Claude; verify visually with preview before relying on it.",
+ "stop_lines": [
+  {"id": "SL1", "pts": [[1232, 873], [1725, 838]], "travel_dir": [-0.807, -0.591],
+   "lanes": ["CW_L", "CW_T"], "exempt_movements": []}
+ ],
+ "lanes": [
+  {"id": "CW_L", "polygon": [[1225, 875], [1300, 870], [1580, 1080], [1370, 1080]], "direction": [-0.807, -0.591], "permitted": [], "one_way": false},
+  {"id": "CW_T", "polygon": [[1300, 870], [1455, 850], [1820, 1072], [1580, 1080]], "direction": [-0.807, -0.591], "permitted": [], "one_way": false},
+  {"id": "CW_R", "polygon": [[1455, 850], [1730, 838], [1920, 960], [1920, 1080], [1820, 1072]], "direction": [-0.807, -0.591], "permitted": [], "one_way": false}
+ ],
+ "entry_zones": [], "exit_zones": [], "restricted": [],
+ "signal_roi": {"polygon": [[489, 462], [513, 462], [513, 518], [489, 518]], "governs": ["SL1"],
+   "hues": {"RED": [[0, 12], [160, 179]], "AMBER": [[13, 35]], "GREEN": [[80, 110]]}, "min_sat": 10},
+ "speed_zone": null, "reference_points": []}

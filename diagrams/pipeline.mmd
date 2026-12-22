@@ -1,0 +1,8 @@
+flowchart LR
+  F["Frame"] --> D["Detect<br/>objects"] --> T["Track<br/>ID and<br/>trajectory"]
+  T --> R["Violation rules<br/>red-light, turn,<br/>speed zone, dwell<br/>(signal state<br/>for red-light)"]
+  R --> C["Candidate<br/>events"]
+  C --> P["Plate pipeline<br/>detect, rectify,<br/>recognise, fuse<br/>over track"]
+  P --> E["Evidence<br/>package"]
+  C --> E
+  E --> Q["Pending-review<br/>queue"]

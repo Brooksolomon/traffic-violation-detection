@@ -1,0 +1,9 @@
+{"version": 1, "frame_size": [854, 480],
+ "notes": "City of Pensacola FL red-light enforcement camera, 'ABC store' intersection (clips data/raw/pensacola/v07, v10). Source: archive.org copefl-City_of_Pensacola_Red_Light_Camera_Violations, 854x480. Red-light only. Approach lanes run from lower-left to upper-right; left lanes carry a left-turn pavement arrow. Stop bar is faint; SL1 follows the lane-line ends and painted bar fragments from the yellow centre line to the right kerb. Signal ROI = third head on the far mast arm (circular through signal, horizontal head, red lamp on the left). The two left heads are left-turn ARROW signals; in v07 and v10 they change to red together with the through head, so one ROI is used for all lanes; this is not guaranteed for other footage. Right-turn-on-red after a stop is legal in Florida and the right lane is NOT excluded here, so review right-lane candidates by hand. No reference points: speed disabled. Geometry drawn from frames by Claude; verify visually with --preview.",
+ "stop_lines": [
+  {"id": "SL1", "pts": [[40, 229], [830, 273]], "travel_dir": [0.9, -0.43], "lanes": [], "exempt_movements": []}
+ ],
+ "lanes": [], "entry_zones": [], "exit_zones": [], "restricted": [],
+ "signal_roi": {"polygon": [[733, 80], [756, 80], [756, 89], [733, 89]], "governs": ["SL1"],
+   "hues": {"RED": [[0, 12], [160, 179]], "AMBER": [[13, 35]], "GREEN": [[40, 100]]}, "min_sat": 80},
+ "speed_zone": null, "reference_points": []}

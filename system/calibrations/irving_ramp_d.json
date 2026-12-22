@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "frame_size": [
+  854,
+  480
+ ],
+ "detector": "motion",
+ "notes": "Irving exit ramp, clip data/raw/irving/w04.mp4. Source: archive.org coitx-Wrong-way_Driver_Detection_System (City of Irving TX, official video, 854x480, no licence stated: research use only). Thermal camera on a highway exit ramp, so the motion detector is used ('detector': 'motion'); wrong-way rule only. The video already carries the vendor's zone hatching and a red highlight circle added by the TV edit. Lane polygon and legal direction drawn from tracked paths by Claude; verify with --annotated.",
+ "lanes": [
+  {
+   "id": "RAMP",
+   "polygon": [
+    [
+     250,
+     90
+    ],
+    [
+     800,
+     90
+    ],
+    [
+     800,
+     230
+    ],
+    [
+     250,
+     230
+    ]
+   ],
+   "direction": [
+    1,
+    0
+   ],
+   "one_way": true,
+   "permitted": []
+  }
+ ],
+ "stop_lines": [],
+ "entry_zones": [],
+ "exit_zones": [],
+ "restricted": []
+}

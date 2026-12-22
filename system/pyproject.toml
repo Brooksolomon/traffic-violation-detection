@@ -1,0 +1,29 @@
+[project]
+name = "tvd"
+version = "0.1.0"
+description = "AI-powered traffic violation detection (HiLCoE senior project)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python>=4.9",
+    "shapely>=2.0",
+    "pydantic>=2.6",
+    "ultralytics>=8.3",      # baseline detector (YOLO); RF-DETR adapter is a drop-in later
+    "supervision>=0.25,<0.27",  # ByteTrack (removed from supervision in later versions)
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "sqlalchemy>=2.0",
+]
+
+[project.optional-dependencies]
+alpr = ["fast-plate-ocr>=0.3", "pillow>=10.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tvd-run = "tvd.pipeline.runner:main"
+
+[tool.setuptools.packages.find]
+include = ["tvd*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
